@@ -1,0 +1,123 @@
+.combined__container {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.combined__chart {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.chart__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px 0;
+  overflow-x: auto;
+}
+
+.month__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 44px;
+}
+
+.group__bars {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 240px;
+}
+
+.bar__completed {
+  width: 18px;
+  background: #4CAF50;
+  border-radius: 4px 4px 0 0;
+}
+
+.bar__new {
+  width: 18px;
+  background: #2196F3;
+  border-radius: 4px 4px 0 0;
+}
+
+.month__label {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+.chart__legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  color: #444;
+  font-size: 13px;
+}
+
+.legend__swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+
+.combined__side {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.donut__card {
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.donut__svg {
+  transform: rotate(-90deg);
+}
+
+.donut__bg {
+  fill: none;
+  stroke: #eee;
+  stroke-width: 12;
+}
+
+.donut__progress {
+  fill: none;
+  stroke: #FF9800;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.donut__center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.percent__value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+.percent__label {
+  font-size: 12px;
+  color: #666;
+}
