@@ -133,15 +133,10 @@ exports.medications = [
 exports.userSeeds = () => {
     const baseDate = new Date("2024-01-01T10:00:00Z");
     
-    // Tạo 30 bệnh nhân phân bố đều 12 tháng
+    // Tạo 10 bệnh nhân
     const patients = [];
-    for (let i = 1; i <= 30; i++) {
+    for (let i = 1; i <= 10; i++) {
         const patientNum = i.toString().padStart(2, '0');
-        // Phân bố đều trong 12 tháng
-        const month = Math.floor((i - 1) / 2.5); // 0-11
-        const dayInMonth = ((i - 1) % 3) * 10 + 1; // 1, 11, 21
-        const createdAt = new Date(2024, month, dayInMonth, 10, 0, 0);
-        
         patients.push({
             _id: `PAT${patientNum}`,
             username: `patient${patientNum}`,
@@ -149,7 +144,7 @@ exports.userSeeds = () => {
             passwordHash: hash("123456"),
             userType: "patient",
             isActive: true,
-            createdAt: createdAt,
+            createdAt: new Date(baseDate.getTime() + i * 24 * 60 * 60 * 1000),
             profile: {
                 fullName: `Nguyễn Văn ${String.fromCharCode(64 + i)}`,
                 dateOfBirth: new Date(1990 - (i % 10), (i % 12), 15),
@@ -316,26 +311,17 @@ exports.userSeeds = () => {
 // ================= APPOINTMENTS =================
 exports.appointmentSeeds = (function() {
     const appointments = [];
-    // Tạo appointments phân bố đều 12 tháng trong năm 2024
-    const startDate = new Date("2024-01-01T09:00:00Z");
-    const statuses = ["completed", "confirmed", "pending", "cancelled"];
+    const baseDate = new Date("2024-01-15T09:00:00Z");
+    const statuses = ["completed", "confirmed", "pending", "cancelled", "no_show"];
     const types = ["video", "in_person", "phone"];
     const medications = ["PARA500", "IBU400", "AMOX500", "OMEP20", "LOSA50", 
                         "METF850", "ATOR20", "CETI10", "SERT50", "ALPR05"];
     
-    // Tạo 60 appointments (5 appointments/tháng) để có đủ dữ liệu cho biểu đồ
-    for (let i = 1; i <= 60; i++) {
+    for (let i = 1; i <= 10; i++) {
         const appNum = i.toString().padStart(3, '0');
-        const patientNum = ((i % 30) || 30).toString().padStart(2, '0');
-        const doctorNum = ((i % 10) || 10).toString().padStart(2, '0');
-        // Phân bố đều trong 12 tháng: mỗi tháng có ~5 appointments
-        const month = Math.floor((i - 1) / 5); // 0-11
-        const dayInMonth = ((i - 1) % 5) * 6 + 1; // 1, 7, 13, 19, 25
-        const appointmentDate = new Date(2024, month, dayInMonth, 9 + (i % 8), 0, 0);
-        
-        // Tăng tỷ lệ completed để có đủ doanh thu
-        let status = statuses[i % statuses.length];
-        if (i % 3 === 0) status = "completed"; // 33% completed
+        const patientNum = (i % 10 || 10).toString().padStart(2, '0');
+        const doctorNum = ((i % 10) + 1).toString().padStart(2, '0');
+        const appointmentDate = new Date(baseDate.getTime() + i * 7 * 24 * 60 * 60 * 1000);
         
         appointments.push({
             _id: `APP${appNum}`,
@@ -344,8 +330,8 @@ exports.appointmentSeeds = (function() {
             type: types[i % types.length],
             appointmentDate: appointmentDate,
             durationMinutes: i % 3 === 0 ? 15 : i % 3 === 1 ? 30 : 45,
-            status: status,
-            calculatedFee: 500000 + ((i % 10) * 50000),
+            status: statuses[i % statuses.length],
+            calculatedFee: 500000 + (i * 50000),
             symptoms: ["Đau đầu, sốt", "Ho, khó thở", "Đau bụng, buồn nôn", 
                       "Đau ngực", "Mất ngủ, lo âu", "Đau khớp", "Ngứa da", 
                       "Mệt mỏi kéo dài", "Chóng mặt", "Đau lưng"][i-1],

@@ -13,11 +13,6 @@ router.get('/revenue-monthly', reportController.getMonthlyRevenue);
 
 router.get('/patient-stats', reportController.getPatientStats);
 
-router.get('/doctor-utilization', reportController.getDoctorUtilization);
-
-router.get('/rating-stats', reportController.getRatingStats);
-
-router.get('/prescription-stats', reportController.getPrescriptionStats);
 
 module.exports = router;
 

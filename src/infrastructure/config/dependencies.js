@@ -4,6 +4,7 @@ const BcryptAuthenticationService = require("../services/BcryptAuthenticationSer
 const JwtTokenService = require("../services/JwtTokenService");
 const AuthorizationService = require("../../domain/policies/AuthorizationService");
 const ReportingService = require("../services/ReportingService");
+const ReportingUseCase = require("../../application/use_cases/report/ReportingUseCase");
 
 const authenticationService = new BcryptAuthenticationService();
 const tokenService = new JwtTokenService();
@@ -44,7 +45,7 @@ const refreshTokenUseCase = new RefreshTokenUseCase({
 const logoutUserUseCase = new LogoutUserUseCase({
     userSessionRepository
 });
-//Admin module
+//cai lay cua thagn Admin 
 const CreateDoctorUseCase = require("../../application/use_cases/admin/CreateDoctorUseCase");
 const UpdateDoctorUseCase = require("../../application/use_cases/admin/UpdateDoctorUseCase");
 const DeleteUserUseCase = require("../../application/use_cases/admin/DeleteUserUseCase");
@@ -157,8 +158,12 @@ const aiController = new AIController({
   suggestSpecialtyUseCase: suggestSpecialtyUseCase
 });
 
-const reportController = new ReportController({
+const reportingUseCase = new ReportingUseCase({
   reportingService
+});
+
+const reportController = new ReportController({
+  reportingUseCase
 });
 module.exports = {
   authController,

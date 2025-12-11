@@ -1,12 +1,12 @@
 class ReportController {
-  constructor({ reportingService }) {
-    this.reportingService = reportingService;
+  constructor({ reportingUseCase }) {
+    this.reportingUseCase = reportingUseCase;
   }
 
   getMonthlyAppointments = async (req, res, next) => {
     try {
       const { year } = req.query;
-      const data = await this.reportingService.getMonthlyAppointments(year);
+      const data = await this.reportingUseCase.getMonthlyAppointments(year);
       res.status(200).json({
         year: Number(year) || new Date().getFullYear(),
         data: data
@@ -19,7 +19,7 @@ class ReportController {
   getCompletionRatio = async (req, res, next) => {
     try {
       const { year, month } = req.query;
-      const data = await this.reportingService.getCompletionRatio(year, month);
+      const data = await this.reportingUseCase.getCompletionRatio(year, month);
       res.status(200).json({
         year: Number(year) || new Date().getFullYear(),
         month: month ? Number(month) : null,
@@ -33,7 +33,7 @@ class ReportController {
   getMonthlyRevenue = async (req, res, next) => {
     try {
       const { year } = req.query;
-      const data = await this.reportingService.getMonthlyRevenue(year);
+      const data = await this.reportingUseCase.getMonthlyRevenue(year);
       res.status(200).json({
         year: Number(year) || new Date().getFullYear(),
         data: data
@@ -46,7 +46,7 @@ class ReportController {
   getPatientStats = async (req, res, next) => {
     try {
       const { year } = req.query;
-      const data = await this.reportingService.getPatientStats(year);
+      const data = await this.reportingUseCase.getPatientStats(year);
       res.status(200).json({
         year: Number(year) || new Date().getFullYear(),
         data: data
@@ -56,41 +56,7 @@ class ReportController {
     }
   };
 
-  getDoctorUtilization = async (req, res, next) => {
-    try {
-      const { year, month } = req.query;
-      const data = await this.reportingService.getDoctorUtilization(year, month);
-      res.status(200).json({
-        year: Number(year) || new Date().getFullYear(),
-        month: month ? Number(month) : null,
-        data: data
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
 
-  getRatingStats = async (req, res, next) => {
-    try {
-      const data = await this.reportingService.getRatingStats();
-      res.status(200).json({ data });
-    } catch (error) {
-      next(error);
-    }
-  };
-
-  getPrescriptionStats = async (req, res, next) => {
-    try {
-      const { year } = req.query;
-      const data = await this.reportingService.getPrescriptionStats(year);
-      res.status(200).json({
-        year: Number(year) || new Date().getFullYear(),
-        data: data
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
 }
 
 module.exports = ReportController;
